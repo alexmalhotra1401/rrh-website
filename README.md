@@ -1,10 +1,10 @@
 # RRH Construction Consulting website
 
 Static marketing site built with **Vite + TypeScript + Tailwind CSS v4**, with no UI framework.
-It deploys to **Cloudflare Pages** as plain static files.
+It deploys to **Vercel**: static pages from the Vite build, plus one serverless function for the contact form.
 
 > Status: **All five pages built**: Home, About, Services, Projects and Contact, plus a 404 page.
-> The contact form and its Cloudflare Pages Function are implemented and need email settings before they
+> The contact form and its Vercel Function are implemented and need email settings before they
 > can send (section 8). See `docs/brand-and-design.md` for the brand assessment, design system and the
 > list of content awaiting confirmation.
 
@@ -15,7 +15,7 @@ It deploys to **Cloudflare Pages** as plain static files.
 | `/services/` | `services/index.html` (anchors: `#residential-construction`, `#construction-consulting`, `#architectural-design`, `#permits`) |
 | `/projects/` | `projects/index.html` |
 | `/contact/` | `contact/index.html` (accepts `?service=permits&stage=plans` to pre-select choices) |
-| `/api/contact` | `functions/api/contact.ts` (Cloudflare Pages Function) |
+| `/api/contact` | `api/contact.ts` (Vercel Function) |
 
 ## Project structure
 
@@ -23,9 +23,9 @@ It deploys to **Cloudflare Pages** as plain static files.
 rrh-construction/
 ├── index.html               Homepage
 ├── about/ services/ projects/ contact/   index.html for each page
-├── 404.html                 Not-found page (Cloudflare serves it automatically)
-├── functions/api/contact.ts Contact form handler (Cloudflare Pages Function)
-├── wrangler.toml.example    Optional config-as-code for Pages + email binding
+├── 404.html                 Not-found page (Vercel serves it automatically with a 404 status)
+├── api/contact.ts           Contact form handler (Vercel Function, emails via Resend)
+├── vercel.json              Build settings, caching and security headers
 ├── src/
 │   ├── main.ts              Entry: imports styles + initialises scripts
 │   ├── styles/main.css      Design tokens (@theme), base styles, components
@@ -36,7 +36,6 @@ rrh-construction/
 │   ├── images/              Optimised AVIF / WebP / JPEG (generated, see below)
 │   ├── fonts/               Self-hosted Newsreader + Manrope (OFL licences included)
 │   ├── favicon.svg
-│   └── _headers             Cloudflare cache + security headers
 ├── assets-src/photos/       Original photos (source for npm run images)
 ├── scripts/optimize-images.mjs
 ├── docs/brand-and-design.md
@@ -77,37 +76,49 @@ are left out rather than published with a wrong domain, and the build prints a w
 ```bash
 npm run preview      # serves dist/ at http://localhost:4173
 ```
-Note: `vite preview` falls back to the homepage for unknown URLs. Cloudflare Pages serves `404.html` with a real
-404 status instead.
-
-## 5. Deploy to Cloudflare Pages
-
-**Option A: Git integration (recommended)**
-1. Push this folder to a GitHub or GitLab repository.
-2. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → choose the repo.
-3. Build settings:
-   - Framework preset: **None** (or Vite)
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Environment variable: `SITE_URL` = `https://www.your-domain.com`
-   - Environment variable: `NODE_VERSION` = `22`
-4. Save and deploy. Every push to the main branch redeploys; other branches get preview URLs.
-
-**Option B: Direct upload with Wrangler**
+Note: `vite preview` falls back to the homepage for unknown URLs and has no `/api`. Vercel serves `404.html` with
+a real 404 status. To run the site **and** the contact function locally, use the Vercel CLI:
 ```bash
-SITE_URL=https://www.your-domain.com npm run build
-npx wrangler pages deploy dist --project-name rrh-construction
+npx vercel link      # once, connects the folder to your Vercel project
+npx vercel env pull  # optional: copies the project's env vars into .env.local
+npx vercel dev       # http://localhost:3000, with /api/contact working
 ```
 
-**Routing on Cloudflare.** Each page is a real file (`index.html`, later `about/index.html` and so on), so
-`/about/` works on refresh and direct visits with no rewrite rules. Unknown URLs get `404.html` with a 404 status.
-No `_redirects` file is needed. `public/_headers` sets long-lived caching for hashed assets and fonts, and basic
+## 5. Deploy to Vercel
+
+**Option A: Git integration (recommended)**
+1. Push this folder to a GitHub, GitLab or Bitbucket repository.
+2. Vercel dashboard → **Add New… → Project** → import the repository.
+3. Vercel reads `vercel.json`, so the settings fill in automatically:
+   - Framework preset: **Vite**
+   - Build command: `npm run build`
+   - Output directory: `dist`
+   - Install command: `npm install`
+4. Under **Environment Variables**, add `SITE_URL` = `https://www.your-domain.com`, plus the contact form variables
+   from section 8.
+5. Under **Settings → Build and Deployment → Node.js Version**, pick 22.x.
+6. Deploy. Every push to the production branch redeploys; other branches and pull requests get preview URLs.
+
+**Option B: Vercel CLI**
+```bash
+npx vercel           # first run links the project and creates a preview deployment
+npx vercel --prod    # production deployment
+```
+
+**Routing on Vercel.** Each page is a real file (`about/index.html` and so on), so `/about/` (and `/about`) work
+on refresh and direct visits with no rewrites. Unknown URLs get `404.html` with a 404 status automatically. There
+is deliberately no catch-all rewrite to `index.html`, which would hide real 404s. Files in `api/` become serverless
+functions. `vercel.json` sets long-lived caching for hashed assets and fonts, `no-store` for `/api`, and basic
 security headers.
 
+This was checked with `vercel build`, Vercel's own local build. It produced the static pages, `404.html`, the
+`api/contact` function and the header rules without errors.
+
 ## 6. Connect a custom domain
-Pages project → **Custom domains** → **Set up a custom domain** → enter `www.your-domain.com` (and the apex).
-If the domain's DNS is on Cloudflare, records are added automatically; otherwise add the CNAME Cloudflare shows
-you at your registrar. Then set `SITE_URL` to the same address and redeploy.
+Project → **Settings → Domains** → **Add** → enter `www.your-domain.com`, and add the apex domain too. Vercel
+offers to redirect one to the other; pick the one that matches `SITE_URL`. Add the DNS records Vercel shows
+(usually an `A` record for the apex and a `CNAME` for `www`) at your DNS provider. HTTPS certificates are issued
+automatically. Then set `SITE_URL` to the same address and redeploy.
 
 ## 7. Update content and images
 
@@ -135,42 +146,42 @@ at the top of the page.
 ## 8. Contact form
 
 **How it works.** `/contact/` validates in the browser, then POSTs JSON to `/api/contact`, handled by
-`functions/api/contact.ts`. The function validates again, drops honeypot spam, optionally verifies Cloudflare
-Turnstile, and emails the inquiry, with Reply-To set to the visitor.
+`api/contact.ts` (a Vercel Function on the Node.js runtime). The function validates again, drops honeypot spam,
+optionally verifies Cloudflare Turnstile (Turnstile works on any host), and emails the inquiry through
+**Resend**, with Reply-To set to the visitor. There are no extra npm packages; it calls Resend's HTTP API directly.
 
-**Honest by design.** The visitor sees "Thank you, your inquiry has been sent" **only** when the function confirms
-the email went out. Until email is configured, the function answers `503 not_configured` and the page says the
-message was *not* sent and shows the phone number. (`npm run preview` has no functions, so locally you will see
-that message too.)
+**Honest by design.** The visitor sees "Thank you, your inquiry has been sent" **only** when Resend confirms the
+email was accepted. Until the variables below are set, the function answers `503 not_configured` and the page says
+the message was *not* sent and shows the phone number.
 
 **Setup**
-1. Choose an email route:
-   - **Cloudflare Email Service** (recommended, public beta since April 2026): onboard your domain for sending, then
-     add a **Send Email** binding named `EMAIL` to the Pages project (Settings → Bindings), or use
-     `wrangler.toml.example`.
-   - **Resend**: verify your domain at resend.com and add the API key as the secret `RESEND_API_KEY`.
-2. Add the variables below in Pages → Settings → Variables and Secrets (Production and Preview).
-3. Optional but recommended: create a **Turnstile** widget (Cloudflare dashboard → Turnstile) for your domain.
-   Put the site key in `VITE_TURNSTILE_SITE_KEY` (a build variable, so it's public) and the secret in
-   `TURNSTILE_SECRET_KEY`. Set both or neither.
-4. Redeploy, submit a test inquiry, and confirm it arrives.
+1. Create a Resend account, add and verify your domain (Resend shows the DNS records to add), and create an API key
+   with "sending access".
+2. In Vercel → Project → **Settings → Environment Variables**, add the variables below for Production (and Preview
+   if you want to test on preview URLs). Mark the keys as **Sensitive**.
+3. Optional but recommended: create a **Turnstile** widget in the Cloudflare dashboard (free, no need to host
+   there) for your domain, plus the `*.vercel.app` preview domain if wanted. Add the site key as
+   `VITE_TURNSTILE_SITE_KEY` and the secret as `TURNSTILE_SECRET_KEY`. Set both or neither.
+4. Redeploy (environment changes only apply to new deployments), submit a test inquiry, and confirm it arrives.
 
-| Name | Type | Purpose |
+| Name | Sensitive | Purpose |
 |---|---|---|
-| `CONTACT_TO_EMAIL` | Variable | Inbox that receives inquiries (required) |
-| `CONTACT_FROM_EMAIL` | Variable | Sender on your onboarded/verified domain (required) |
-| `EMAIL` | Send Email binding | Cloudflare Email Service (option 1) |
-| `RESEND_API_KEY` | Secret | Resend API key (option 2) |
-| `TURNSTILE_SECRET_KEY` | Secret | Turnstile server-side verification |
-| `VITE_TURNSTILE_SITE_KEY` | Build variable | Turnstile widget on the page (public) |
+| `RESEND_API_KEY` | Yes | Resend API key (required to send) |
+| `CONTACT_TO_EMAIL` | No | Inbox that receives inquiries (required) |
+| `CONTACT_FROM_EMAIL` | No | Sender address on your Resend-verified domain, e.g. `website@your-domain.com` (required) |
+| `TURNSTILE_SECRET_KEY` | Yes | Turnstile server-side verification (optional) |
+| `VITE_TURNSTILE_SITE_KEY` | No (public) | Turnstile widget on the page; read at build time (optional) |
+| `SITE_URL` | No | Canonical/OG URLs and sitemap; read at build time |
 
-Secrets live only in Cloudflare settings. Nothing secret is bundled into the frontend.
+Only variables starting with `VITE_` reach the browser, and the site key is meant to be public. The API key and
+the Turnstile secret are only read inside the function.
 
 **Responses from `/api/contact`:** `200 {ok:true}` = sent · `400 invalid_fields` (with per-field messages) ·
-`400 verification_failed` · `503 not_configured` · `502 send_failed` · `405` for non-POST requests.
+`400 verification_failed` · `503 not_configured` · `502 send_failed` (details in the Vercel function logs) ·
+`405` for other methods.
 
 ## 9. Maintain and redeploy
-- Content edit → commit → push; Cloudflare rebuilds automatically (about a minute).
+- Content edit → commit → push; Vercel rebuilds automatically (about a minute). Roll back from the Deployments tab if needed.
 - Check locally first with `npm run build && npm run preview`.
 - Keep dependencies current with `npm outdated` / `npm update`. There are only five dev dependencies and no
   runtime dependencies.
@@ -182,8 +193,10 @@ Secrets live only in Cloudflare settings. Nothing secret is bundled into the fro
 - All 5 pages checked at 320, 390, 820 and 1440px: no horizontal overflow, no broken images, one h1 each, no console errors.
 - Every internal link and anchor resolves.
 - Contact form: required-field errors with focus moved to the first one, `?service=`/`?stage=` prefill,
-  correct messages for 404/503 (not sent) and 200 (sent). The function was unit-tested for validation, honeypot,
-  Turnstile, HTML escaping, delivery failure and malformed JSON.
+  correct messages for 404/503 (not sent) and 200 (sent). The Vercel function was unit-tested for
+  "not configured", validation, honeypot, Turnstile pass/fail, the Resend request, a Resend failure and the 405
+  for other methods.
+- `vercel build` completed without errors.
 - Projects filter: aria-pressed state and live-region result count.
 - Mobile menu: aria-expanded, focus trap, Escape to close, focus returned to the toggle, scroll lock.
 - Content stays visible with JavaScript disabled and under reduced motion.

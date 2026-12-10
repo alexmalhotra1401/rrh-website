@@ -128,7 +128,7 @@ These are the things to supply or confirm before launch. Each is marked in the c
    (likely 90248). It is shown as supplied in the footer, contact section and structured data. Please confirm.
 3. **Email address.** None supplied. There's no email row on the Contact page yet (marked in `contact/index.html`).
 4. **Inquiry form delivery.** The form and function are built; they need a receiving inbox, a sender domain and an
-   email service (README section 8). Until then the form tells visitors their message was not sent and to call.
+   email service (README section 8: Resend on Vercel). Until then the form tells visitors their message was not sent and to call.
 5. **Project details.** Names, locations, scope and RRH's role for the photographed work. Captions currently describe
    only what is visible. Please also confirm these are RRH projects.
 6. **MLS photo rights.** The exterior shot is a screenshot of an MLS listing photo. Confirm RRH has permission to use

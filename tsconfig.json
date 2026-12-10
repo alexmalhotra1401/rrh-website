@@ -12,5 +12,5 @@
     "isolatedModules": true,
     "skipLibCheck": true
   },
-  "include": ["src", "functions", "vite.config.ts"]
+  "include": ["src", "api", "vite.config.ts"]
 }

@@ -1,5 +1,5 @@
 /**
- * Contact form: client-side validation + submission to the Cloudflare Pages Function at /api/contact.
+ * Contact form: client-side validation + submission to the Vercel Function at /api/contact (api/contact.ts).
  *
  * Honesty rule: the success message is shown ONLY when the server confirms the inquiry was sent.
  * If the function is missing or not yet configured, the visitor is told plainly and given the phone number.
