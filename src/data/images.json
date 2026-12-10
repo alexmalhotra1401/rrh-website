@@ -1,0 +1,35 @@
+{
+  "_comment": "Single source of truth for site photography. Used by scripts/optimize-images.mjs (to generate files) and by the <!-- @picture --> include in vite.config.ts (to write <picture> markup). width/height = output aspect after crop.",
+  "framing": {
+    "file": "framing-sheathing.png",
+    "widths": [640, 960, 1280, 1600, 1920],
+    "width": 1920, "height": 1440,
+    "alt": "Three-story residential building in the framing stage, wrapped in wood sheathing, with window openings and balcony framing visible."
+  },
+  "foundation": {
+    "file": "foundation-forms.jpg",
+    "widths": [480, 800, 1200, 1600],
+    "width": 1920, "height": 1440,
+    "alt": "Residential lot with excavated soil and timber foundation forms staked out along the property line."
+  },
+  "bathroom": {
+    "file": "bathroom-finish.jpg",
+    "widths": [480, 800, 1200],
+    "width": 1440, "height": 1920,
+    "alt": "Finished bathroom with white vanity and quartz top, marble-look tile tub surround and dark plank flooring."
+  },
+  "exterior": {
+    "file": "multi-unit-exterior-mls.png",
+    "crop": { "left": 132, "top": 0, "width": 1086, "height": 660 },
+    "widths": [480, 800, 1086],
+    "width": 1086, "height": 660,
+    "alt": "Completed three-story white stucco residential building with black-framed windows and balconies, behind a new steel fence."
+  },
+  "meters": {
+    "file": "site-utility-meters.jpg",
+    "crop": { "left": 0, "top": 0, "width": 1720, "height": 1440 },
+    "widths": [480, 800, 1200, 1600],
+    "width": 1720, "height": 1440,
+    "alt": "Bank of new gas meters against a white stucco wall, protected by a yellow steel guard rail on a gravel bed."
+  }
+}

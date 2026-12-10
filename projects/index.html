@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @include head-common.html -->
+    <title>Projects | From the Field | RRH Construction Consulting</title>
+    <meta name="description" content="Residential construction at every stage, from site work and foundations through framing, utilities and finished interiors, in the Los Angeles area." />
+    <link rel="canonical" href="%SITE_URL%/projects/" data-needs-site-url />
+    <meta property="og:title" content="Projects | RRH Construction Consulting" />
+    <meta property="og:description" content="Residential construction at every stage, from foundations and framing to finished interiors." />
+    <meta property="og:url" content="%SITE_URL%/projects/" data-needs-site-url />
+    <!-- @include page-head-common.html -->
+  </head>
+  <body>
+    <!-- @include header.html -->
+
+    <main id="main">
+      <!-- ============================================================ PAGE HERO -->
+      <section class="pt-[4.75rem] lg:pt-[5.5rem]" aria-labelledby="page-title">
+        <div class="site-container pt-14 lg:pt-24">
+          <div class="grid gap-y-8 lg:grid-cols-12 lg:items-end lg:gap-x-8">
+            <div class="lg:col-span-8">
+              <p class="eyebrow kicker text-bronze" data-reveal>Projects</p>
+              <h1 id="page-title" class="heading-serif mt-7 text-display" data-reveal style="--reveal-delay: 80">
+                From foundation forms to finished&nbsp;home.
+              </h1>
+            </div>
+            <div class="lg:col-span-4" data-reveal style="--reveal-delay: 160">
+              <p class="text-lead text-ink-soft pretty">
+                Residential construction at every stage, from site work and foundations through framing, utilities and interior finishes.
+              </p>
+              <!-- PLACEHOLDER: replace with project write-ups (name, location, scope, RRH's role) once supplied. -->
+              <p class="mt-6 border-l border-bronze/60 pl-5 text-sm leading-relaxed text-graphite" data-placeholder="project-write-ups">
+                Detailed project write-ups are being prepared. In the meantime, ask us about similar work when we talk.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ GALLERY -->
+      <section class="pb-[clamp(5rem,3rem+8vw,10.5rem)] pt-14 lg:pt-20" aria-label="Project photographs">
+        <div class="site-container">
+          <div class="flex flex-col gap-4 border-y border-line py-5 lg:flex-row lg:items-center lg:justify-between">
+            <p class="eyebrow text-graphite" id="filter-label">Filter by stage</p>
+            <ul class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:flex-wrap lg:pb-0" role="list" aria-labelledby="filter-label" data-filters>
+              <li><button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All work</button></li>
+              <li><button type="button" class="filter-chip" data-filter="site" aria-pressed="false">Site &amp; foundation</button></li>
+              <li><button type="button" class="filter-chip" data-filter="framing" aria-pressed="false">Framing</button></li>
+              <li><button type="button" class="filter-chip" data-filter="utilities" aria-pressed="false">Utilities</button></li>
+              <li><button type="button" class="filter-chip" data-filter="interiors" aria-pressed="false">Interiors</button></li>
+              <li><button type="button" class="filter-chip" data-filter="completed" aria-pressed="false">Completed</button></li>
+            </ul>
+          </div>
+          <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+          <ul class="mt-14 grid gap-x-8 gap-y-16 lg:mt-20 lg:grid-cols-12 lg:gap-y-20" data-projects>
+            <li class="project-card group lg:col-span-8" data-category="completed" data-reveal>
+              <figure>
+                <div class="img-frame img-zoom aspect-[1086/660]">
+                  <!-- @picture name="exterior" sizes="(min-width: 1024px) 62vw, 100vw" -->
+                </div>
+                <figcaption class="mt-5 border-b border-line pb-6">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                    <h2 class="heading-serif text-h3">Multi-unit residential</h2>
+                    <span class="eyebrow text-bronze">Completed</span>
+                  </div>
+                  <p class="mt-3 max-w-md text-[0.975rem] leading-relaxed text-graphite pretty">Finished three-story exterior: white stucco, black-framed windows, balconies and new perimeter fencing.</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="project-card group lg:col-span-4 lg:mt-32" data-category="framing" data-reveal>
+              <figure>
+                <div class="img-frame img-zoom aspect-[4/5]">
+                  <!-- @picture name="framing" sizes="(min-width: 1024px) 30vw, 100vw" -->
+                </div>
+                <figcaption class="mt-5 border-b border-line pb-6">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                    <h2 class="heading-serif text-h3">Framing and sheathing</h2>
+                    <span class="eyebrow text-bronze">Framing</span>
+                  </div>
+                  <p class="mt-3 max-w-md text-[0.975rem] leading-relaxed text-graphite pretty">Three-story structure framed and sheathed, with window openings and balcony framing in place.</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="project-card group lg:col-span-5" data-category="site" data-reveal>
+              <figure>
+                <div class="img-frame img-zoom aspect-[4/3]">
+                  <!-- @picture name="foundation" sizes="(min-width: 1024px) 40vw, 100vw" -->
+                </div>
+                <figcaption class="mt-5 border-b border-line pb-6">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                    <h2 class="heading-serif text-h3">Foundation forms</h2>
+                    <span class="eyebrow text-bronze">Site & foundation</span>
+                  </div>
+                  <p class="mt-3 max-w-md text-[0.975rem] leading-relaxed text-graphite pretty">Lot excavated and timber foundation forms staked out ahead of the pour.</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="project-card group lg:col-span-4 lg:col-start-7 lg:mt-24" data-category="utilities" data-reveal>
+              <figure>
+                <div class="img-frame img-zoom aspect-[4/5]">
+                  <!-- @picture name="meters" sizes="(min-width: 1024px) 30vw, 100vw" -->
+                </div>
+                <figcaption class="mt-5 border-b border-line pb-6">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                    <h2 class="heading-serif text-h3">Site utilities</h2>
+                    <span class="eyebrow text-bronze">Utilities</span>
+                  </div>
+                  <p class="mt-3 max-w-md text-[0.975rem] leading-relaxed text-graphite pretty">New gas meter bank with a protective steel guard rail on a gravel bed.</p>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="project-card group lg:col-span-4 lg:col-start-2" data-category="interiors" data-reveal>
+              <figure>
+                <div class="img-frame img-zoom aspect-[3/4]">
+                  <!-- @picture name="bathroom" sizes="(min-width: 1024px) 30vw, 100vw" -->
+                </div>
+                <figcaption class="mt-5 border-b border-line pb-6">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                    <h2 class="heading-serif text-h3">Bathroom finish</h2>
+                    <span class="eyebrow text-bronze">Interiors</span>
+                  </div>
+                  <p class="mt-3 max-w-md text-[0.975rem] leading-relaxed text-graphite pretty">Vanity with stone top, marble-look tile tub surround and plank flooring.</p>
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- @include cta-band.html -->
+    </main>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

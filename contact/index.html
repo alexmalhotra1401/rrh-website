@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @include head-common.html -->
+    <title>Contact | Request a Consultation | RRH Construction Consulting</title>
+    <meta name="description" content="Tell us about your home construction, addition or remodel project. Call (323) 637-4634 or send a project inquiry to RRH Construction Consulting in Gardena, CA." />
+    <link rel="canonical" href="%SITE_URL%/contact/" data-needs-site-url />
+    <meta property="og:title" content="Contact RRH Construction Consulting" />
+    <meta property="og:description" content="Share your project address, what you’d like to build, and where you are in the process." />
+    <meta property="og:url" content="%SITE_URL%/contact/" data-needs-site-url />
+    <!-- @include page-head-common.html -->
+    <!-- @include schema-business.html -->
+  </head>
+  <body>
+    <!-- @include header.html -->
+
+    <main id="main" class="pt-[4.75rem] lg:pt-[5.5rem]">
+      <section class="site-container grid gap-y-16 pb-[clamp(5rem,3rem+8vw,10.5rem)] pt-14 lg:grid-cols-12 lg:gap-x-8 lg:pt-24" aria-labelledby="page-title">
+        <!-- ============================================================ INTRO + DETAILS -->
+        <div class="lg:col-span-5">
+          <div class="lg:sticky lg:top-32">
+            <p class="eyebrow kicker text-bronze" data-reveal>Contact</p>
+            <h1 id="page-title" class="heading-serif mt-7 text-display" data-reveal style="--reveal-delay: 80">
+              Tell us about your <em class="font-[350] text-bronze">project.</em>
+            </h1>
+            <p class="mt-8 max-w-md text-lead text-ink-soft pretty" data-reveal style="--reveal-delay: 160">
+              Share your project address, what you’d like to build, and where you are in the process. If you already have
+              drawings or photos, let us know so we can make the most of your first conversation.
+            </p>
+
+            <dl class="mt-12 divide-y divide-line border-y border-line" data-reveal style="--reveal-delay: 240">
+              <div class="grid grid-cols-[7rem_1fr] gap-4 py-6">
+                <dt class="eyebrow pt-1 text-bronze">Phone</dt>
+                <dd><a href="tel:+13236374634" class="heading-serif text-[1.6rem] leading-tight transition-colors hover:text-bronze">+1 (323) 637-4634</a></dd>
+              </div>
+              <div class="grid grid-cols-[7rem_1fr] gap-4 py-6">
+                <dt class="eyebrow pt-1 text-bronze">Office</dt>
+                <dd>
+                  <address class="not-italic leading-relaxed">17800 S. Main Street<br />Gardena, CA 90348</address>
+                  <a class="link-line mt-2 text-sm" href="https://www.google.com/maps/search/?api=1&amp;query=17800+S+Main+St+Gardena+CA" target="_blank" rel="noopener">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>
+                </dd>
+              </div>
+              <!-- PLACEHOLDER: add an Email row here once the company email address is supplied. -->
+            </dl>
+
+            <div class="mt-12" data-reveal>
+              <h2 class="eyebrow text-graphite">What happens next</h2>
+              <ol class="mt-5 space-y-4 text-[0.975rem] leading-relaxed text-graphite">
+                <li class="grid grid-cols-[2rem_1fr]"><span class="heading-serif text-bronze">i.</span><span>We review what you’ve shared about your property, goals and any plans.</span></li>
+                <li class="grid grid-cols-[2rem_1fr]"><span class="heading-serif text-bronze">ii.</span><span>We contact you to arrange a first conversation.</span></li>
+                <li class="grid grid-cols-[2rem_1fr]"><span class="heading-serif text-bronze">iii.</span><span>Together we work out what comes next for your project.</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================ FORM -->
+        <div class="lg:col-span-6 lg:col-start-7">
+          <div class="bg-stone-50 p-6 sm:p-10 lg:p-12" data-reveal>
+            <h2 class="heading-serif text-h3">Project inquiry</h2>
+            <p class="mt-2 text-sm text-graphite">Fields marked <span class="text-bronze">*</span> are required.</p>
+
+            <div class="mt-8" data-form-alert tabindex="-1" aria-live="polite"></div>
+
+            <form class="mt-2 space-y-9" action="/api/contact" method="post" novalidate data-contact-form>
+              <div class="grid gap-9 sm:grid-cols-2 sm:gap-x-8">
+                <div class="field">
+                  <label class="field-label" for="name">Full name<span class="req" aria-hidden="true">*</span></label>
+                  <input class="field-input" id="name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="name-error" />
+                  <p class="field-error" id="name-error"></p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="phone">Phone<span class="req" aria-hidden="true">*</span></label>
+                  <input class="field-input" id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" aria-describedby="phone-error" />
+                  <p class="field-error" id="phone-error"></p>
+                </div>
+              </div>
+
+              <div class="grid gap-9 sm:grid-cols-2 sm:gap-x-8">
+                <div class="field">
+                  <label class="field-label" for="email">Email<span class="req" aria-hidden="true">*</span></label>
+                  <input class="field-input" id="email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-error" />
+                  <p class="field-error" id="email-error"></p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="contactMethod">Preferred contact</label>
+                  <select class="field-input" id="contactMethod" name="contactMethod">
+                    <option value="phone">Phone call</option>
+                    <option value="email">Email</option>
+                    <option value="either">Either is fine</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="address">Project address<span class="req" aria-hidden="true">*</span></label>
+                <input class="field-input" id="address" name="address" type="text" autocomplete="street-address" required maxlength="240" placeholder="Street address and city" aria-describedby="address-hint address-error" />
+                <p class="field-hint" id="address-hint">Helps us understand what can be built on your property.</p>
+                <p class="field-error" id="address-error"></p>
+              </div>
+
+              <fieldset class="field" aria-describedby="projectType-error" data-required-group>
+                <legend class="field-label mb-3">What would you like to do?<span class="req" aria-hidden="true">*</span></legend>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <label class="choice"><input type="radio" name="projectType" value="new-home" required /><span>Build a new home</span></label>
+                  <label class="choice"><input type="radio" name="projectType" value="addition" /><span>Add living space</span></label>
+                  <label class="choice"><input type="radio" name="projectType" value="remodel" /><span>Remodel my home</span></label>
+                  <label class="choice"><input type="radio" name="projectType" value="not-sure" /><span>Not sure yet</span></label>
+                </div>
+                <p class="field-error" id="projectType-error"></p>
+              </fieldset>
+
+              <fieldset class="field" aria-describedby="stage-error" data-required-group>
+                <legend class="field-label mb-3">Where are you in the process?<span class="req" aria-hidden="true">*</span></legend>
+                <div class="grid gap-3">
+                  <label class="choice"><input type="radio" name="stage" value="idea" required /><span>I have an idea</span></label>
+                  <label class="choice"><input type="radio" name="stage" value="plans" /><span>I already have plans</span></label>
+                  <label class="choice"><input type="radio" name="stage" value="ready" /><span>I’m ready to build (approved plans)</span></label>
+                </div>
+                <p class="field-error" id="stage-error"></p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field-label mb-3">Services you’re interested in <span class="font-normal text-graphite">(optional)</span></legend>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <label class="choice"><input type="checkbox" name="services" value="residential-construction" /><span>Residential construction</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="construction-consulting" /><span>Construction consulting</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="architectural-design" /><span>Design &amp; drawings</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="permits" /><span>Permits</span></label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label class="field-label" for="message">Tell us about the project<span class="req" aria-hidden="true">*</span></label>
+                <textarea class="field-input" id="message" name="message" required minlength="20" maxlength="4000" placeholder="What you’d like to build or change, rough timing, and anything you already have (drawings, photos, building department comments)." aria-describedby="message-error"></textarea>
+                <p class="field-error" id="message-error"></p>
+              </div>
+
+              <!-- Spam honeypot: hidden from people and assistive tech, bots tend to fill it. -->
+              <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <!-- Cloudflare Turnstile renders here when VITE_TURNSTILE_SITE_KEY is set at build time. -->
+              <div data-turnstile></div>
+
+              <div class="flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+                <p class="max-w-xs text-xs leading-relaxed text-graphite" data-placeholder="privacy-note">
+                  We use these details only to respond to your inquiry.
+                </p>
+                <button type="submit" class="btn btn-primary" data-submit>
+                  <span data-submit-label>Send Project Inquiry</span>
+                  <!-- @include arrow.html -->
+                </button>
+              </div>
+            </form>
+          </div>
+          <p class="mt-6 text-sm text-graphite">Prefer to talk it through? Call <a class="font-semibold text-ink underline decoration-bronze/50 underline-offset-4" href="tel:+13236374634">(323) 637-4634</a>.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

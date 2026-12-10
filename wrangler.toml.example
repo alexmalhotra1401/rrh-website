@@ -1,0 +1,17 @@
+# Optional. Rename to wrangler.toml only if you want to manage Pages config in code.
+# Note: once a wrangler.toml exists, Cloudflare treats it as the source of truth for bindings
+# and the dashboard can no longer edit them.
+name = "rrh-construction"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+# Cloudflare Email Service binding used by functions/api/contact.ts
+# (the sender domain must be onboarded to Email Service first)
+[[send_email]]
+name = "EMAIL"
+
+[vars]
+CONTACT_TO_EMAIL = "inquiries@your-domain.com"
+CONTACT_FROM_EMAIL = "website@your-domain.com"
+# Set TURNSTILE_SECRET_KEY / RESEND_API_KEY as secrets:
+#   npx wrangler pages secret put TURNSTILE_SECRET_KEY
