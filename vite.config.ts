@@ -7,13 +7,6 @@ import site from './src/data/site.json' with { type: 'json' };
 const root = import.meta.dirname;
 
 /**
- * Legal pages are drafts until RRH and its attorney approve them. While this is false they show a draft notice,
- * carry noindex and stay out of sitemap.xml, and proposed terms are highlighted. Set it to true to publish: the
- * notices and highlights go, and the build fails if a data-confirm marker is left outside a draft block.
- */
-const legalApproved = false;
-
-/**
  * Pages of the site. Each folder/index.html is served at a clean URL (/about/).
  * To add a page: create the HTML file, add it here and (if public) to sitemapPaths.
  */
@@ -31,8 +24,10 @@ const pages: Record<string, string> = {
 };
 
 /** Public URLs listed in sitemap.xml (404 excluded). */
-const legalPaths = ['/privacy-policy/', '/terms-and-conditions/', '/cookie-policy/', '/accessibility/'];
-const sitemapPaths = ['/', '/about/', '/services/', '/projects/', '/contact/', ...(legalApproved ? legalPaths : [])];
+const sitemapPaths = [
+  '/', '/about/', '/services/', '/projects/', '/contact/',
+  '/privacy-policy/', '/terms-and-conditions/', '/cookie-policy/', '/accessibility/',
+];
 
 type Photo = { widths: number[]; width: number; height: number; alt: string };
 
@@ -45,9 +40,6 @@ type Photo = { widths: number[]; width: number; height: number; alt: string };
  *   <!-- @picture name="framing" sizes="(min-width: 1024px) 50vw, 100vw" class="..." eager -->
  *     → responsive <picture> (AVIF + WebP + JPEG srcsets) from src/data/images.json.
  *       `alt="..."` overrides the default alt text; `eager` marks the LCP image.
- *
- *   <!-- @draft --> ... <!-- @enddraft -->
- *     → kept while legalApproved is false, removed once it is true.
  *
  * Also: %YEAR% → current year, %SITE_URL% → site address, the business details in src/data/site.json (see tokens
  * below), and nav links whose href matches the current page get aria-current="page".
@@ -113,12 +105,7 @@ function htmlComponents(siteUrl: string): Plugin {
 
         let out = include(html)
           .replace(/<!--\s*@picture\s+([\s\S]*?)-->/g, (_, raw: string) => picture(raw, photos))
-          .replace(/%([A-Z_]+)%/g, (match, key: string) => tokens[key] ?? match)
-          .replace(/[ \t]*<!--\s*@draft\s*-->\n?([\s\S]*?)[ \t]*<!--\s*@enddraft\s*-->\n?/g, legalApproved ? '' : '$1');
-
-        if (legalApproved && out.includes('data-confirm')) {
-          throw new Error(`${ctx.path}: resolve every data-confirm marker before setting legalApproved to true`);
-        }
+          .replace(/%([A-Z_]+)%/g, (match, key: string) => tokens[key] ?? match);
 
         // Mark the current page in navigation (links carrying data-nav).
         out = out.replace(/<a([^>]*?)href="([^"]+)"([^>]*?)data-nav([^>]*)>/g, (m, a, href: string, b, c) =>

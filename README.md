@@ -3,8 +3,8 @@
 Static marketing site built with **Vite + TypeScript + Tailwind CSS v4**, with no UI framework.
 It deploys to **Vercel**: static pages from the Vite build, plus one serverless function for the contact form.
 
-> Status: **All five main pages built**: Home, About, Services, Projects and Contact, plus a 404 page and four
-> legal pages, which are **drafts awaiting business and legal review** (see "Legal pages" in section 7).
+> Status: **All five main pages built**: Home, About, Services, Projects and Contact, plus four legal pages and a
+> 404 page.
 > The contact form and its Vercel Function are implemented and need email settings before they
 > can send (section 8). See `docs/brand-and-design.md` for the brand assessment, design system and the
 > list of content awaiting confirmation.
@@ -16,7 +16,7 @@ It deploys to **Vercel**: static pages from the Vite build, plus one serverless 
 | `/services/` | `services/index.html` (anchors: `#residential-construction`, `#construction-consulting`, `#architectural-design`, `#permits`, `#digital-solutions`) |
 | `/projects/` | `projects/index.html` |
 | `/contact/` | `contact/index.html` (accepts `?service=permits&stage=plans` to pre-select choices) |
-| `/privacy-policy/` `/terms-and-conditions/` `/cookie-policy/` `/accessibility/` | `<name>/index.html` (drafts) |
+| `/privacy-policy/` `/terms-and-conditions/` `/cookie-policy/` `/accessibility/` | `<name>/index.html` |
 | `/digital` | 301 redirect to https://rrhdigitalsolutions.com/ (`redirects` in `vercel.json`, no page) |
 | `/api/contact` | `api/contact.ts` (Vercel Function) |
 
@@ -59,7 +59,6 @@ rrh-construction/
   in the browser, so it stays right if the year turns before the next deploy.
 - `%BUSINESS_NAME%`, `%PHONE%`, `%EMAIL%`, `%STREET%`, `%ZIP%` and the other business details come from
   `src/data/site.json`. The full list is in `vite.config.ts` (`tokens`).
-- `<!-- @draft --> … <!-- @enddraft -->` is kept until `legalApproved` is `true` in `vite.config.ts`.
 
 ## 1. Install
 Requires Node.js 20.19+ (22 LTS recommended).
@@ -133,12 +132,7 @@ and redirecting the old, misspelled domain, in the order they need to happen.
 **Business details**: change `src/data/site.json`. Every page, the structured data and the sitemap follow. If the
 Digital Solutions address changes, update `vercel.json` too. The inbox that receives form inquiries is separate: `CONTACT_TO_EMAIL` in Vercel (section 8).
 
-**Legal pages**: these are drafts. Until they are approved they show a "Draft for review" notice, carry `noindex` and
-stay out of `sitemap.xml`. To publish them:
-1. Have RRH and an attorney review the text.
-2. Correct any highlighted proposed term that changed, including the effective date.
-3. Set `legalApproved = true` in `vite.config.ts` and deploy. The notices and highlights disappear, and the pages join
-   the sitemap.
+**Legal pages**: when the text changes, update the effective date at the top of that page.
 
 Update the Privacy and Cookie Policies **before** turning on Turnstile, an analytics tool (the `@vercel/analytics`
 package is installed but not used) or any other third-party service. They currently say none is in use.

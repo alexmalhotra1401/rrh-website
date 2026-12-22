@@ -517,6 +517,4 @@
   @media (min-width: 640px) {
     .legal-table > div { display: grid; grid-template-columns: 13rem 1fr; gap: 1.5rem; }
   }
-  /* Proposed terms awaiting approval. They sit in draft blocks, so they go when legalApproved is set to true. */
-  mark[data-confirm] { padding: 0.1em 0.35em; background: var(--color-stone-100); color: var(--color-bronze-deep); font-weight: 600; }
 }

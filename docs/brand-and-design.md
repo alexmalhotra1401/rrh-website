@@ -140,8 +140,7 @@ These are the things to supply or confirm before launch. Each is marked in the c
 8. **Testimonials or reviews.** None supplied. The "Start where you are" section fills that slot for now.
 9. **"Why RRH" headlines.** Drafted from the supplied text. Please review the wording.
 10. **Domain.** https://rrhconstructionconsulting.com, set in `src/data/site.json`. See `docs/domain-migration.md`.
-11. **Legal pages.** Drafted December 2026; they need business and legal review. Proposed terms are highlighted in the text
-    (`data-confirm`). Social links are still not supplied.
+11. **Social links.** None supplied. The four legal pages were added in December 2026, effective December 22, 2026.
 12. **Team / leadership.** Not supplied, so the About page has no team section. A founder bio and photo would add
     a lot of trust.
 13. **Provisional copy to review:** "Why RRH" headlines (home), "How we think about your project" principles
