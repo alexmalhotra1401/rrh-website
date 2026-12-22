@@ -4,6 +4,10 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/digital", "destination": "https://rrhdigitalsolutions.com/", "statusCode": 301 },
+    { "source": "/digital/", "destination": "https://rrhdigitalsolutions.com/", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/(.*)",

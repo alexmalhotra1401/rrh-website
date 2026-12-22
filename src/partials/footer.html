@@ -19,6 +19,7 @@
           <li><a class="text-stone-100/80 transition-colors hover:text-paper" href="/about/#approach">How we work</a></li>
           <li><a class="text-stone-100/80 transition-colors hover:text-paper" href="/projects/">Projects</a></li>
           <li><a class="text-stone-100/80 transition-colors hover:text-paper" href="/contact/">Contact</a></li>
+          <li><a class="text-stone-100/80 transition-colors hover:text-paper" href="/digital">Digital Solutions</a></li>
         </ul>
       </nav>
 
@@ -28,13 +29,21 @@
           17800 S. Main Street<br />Gardena, CA 90348
         </address>
         <a href="tel:+13236374634" class="link-line mt-5 text-paper">+1 (323) 637-4634</a>
+        <a href="mailto:%EMAIL%" class="mt-4 block text-sm [overflow-wrap:anywhere] xl:text-[0.975rem] text-stone-100/80 transition-colors hover:text-paper">%EMAIL_TEXT%</a>
       </div>
     </div>
 
-    <div class="mt-20 flex flex-col gap-4 border-t border-night-line pt-8 text-[0.8125rem] text-stone-100/55 sm:flex-row sm:items-center sm:justify-between">
-      <p>© %YEAR% RRH Construction Consulting. All rights reserved.</p>
-      <!-- Privacy policy / terms links go here once those pages exist (see README). -->
-      <a href="#main" class="transition-colors hover:text-paper">Back to top ↑</a>
+    <div class="mt-20 flex flex-col gap-4 border-t border-night-line pt-8 text-[0.8125rem] text-stone-100/55 xl:flex-row xl:items-center xl:justify-between">
+      <p>© <span data-year>%YEAR%</span> RRH Construction Consulting. All rights reserved.</p>
+      <nav aria-label="Legal">
+        <ul class="flex flex-col gap-x-7 sm:flex-row sm:flex-wrap">
+          <li><a class="inline-block py-1.5 transition-colors hover:text-paper" href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a class="inline-block py-1.5 transition-colors hover:text-paper" href="/terms-and-conditions/">Terms and Conditions</a></li>
+          <li><a class="inline-block py-1.5 transition-colors hover:text-paper" href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a class="inline-block py-1.5 transition-colors hover:text-paper" href="/accessibility/">Accessibility Statement</a></li>
+        </ul>
+      </nav>
+      <a href="#main" class="self-start py-1.5 transition-colors hover:text-paper xl:self-auto">Back to top ↑</a>
     </div>
   </div>
 </footer>

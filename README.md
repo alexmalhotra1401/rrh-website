@@ -3,7 +3,8 @@
 Static marketing site built with **Vite + TypeScript + Tailwind CSS v4**, with no UI framework.
 It deploys to **Vercel**: static pages from the Vite build, plus one serverless function for the contact form.
 
-> Status: **All five pages built**: Home, About, Services, Projects and Contact, plus a 404 page.
+> Status: **All five main pages built**: Home, About, Services, Projects and Contact, plus a 404 page and four
+> legal pages, which are **drafts awaiting business and legal review** (see "Legal pages" in section 7).
 > The contact form and its Vercel Function are implemented and need email settings before they
 > can send (section 8). See `docs/brand-and-design.md` for the brand assessment, design system and the
 > list of content awaiting confirmation.
@@ -12,9 +13,11 @@ It deploys to **Vercel**: static pages from the Vite build, plus one serverless 
 |---|---|
 | `/` | `index.html` |
 | `/about/` | `about/index.html` |
-| `/services/` | `services/index.html` (anchors: `#residential-construction`, `#construction-consulting`, `#architectural-design`, `#permits`) |
+| `/services/` | `services/index.html` (anchors: `#residential-construction`, `#construction-consulting`, `#architectural-design`, `#permits`, `#digital-solutions`) |
 | `/projects/` | `projects/index.html` |
 | `/contact/` | `contact/index.html` (accepts `?service=permits&stage=plans` to pre-select choices) |
+| `/privacy-policy/` `/terms-and-conditions/` `/cookie-policy/` `/accessibility/` | `<name>/index.html` (drafts) |
+| `/digital` | 301 redirect to https://rrhdigitalsolutions.com/ (`redirects` in `vercel.json`, no page) |
 | `/api/contact` | `api/contact.ts` (Vercel Function) |
 
 ## Project structure
@@ -23,6 +26,7 @@ It deploys to **Vercel**: static pages from the Vite build, plus one serverless 
 rrh-construction/
 ├── index.html               Homepage
 ├── about/ services/ projects/ contact/   index.html for each page
+├── privacy-policy/ terms-and-conditions/ cookie-policy/ accessibility/   Legal pages
 ├── 404.html                 Not-found page (Vercel serves it automatically with a 404 status)
 ├── api/contact.ts           Contact form handler (Vercel Function, emails via Resend)
 ├── vercel.json              Build settings, caching and security headers
@@ -49,7 +53,10 @@ rrh-construction/
   (AVIF, WebP and JPEG srcsets, width/height, lazy loading, alt text) from `src/data/images.json`. Add `eager` for
   the page's main image, `alt="..."` to override the alt text, and `class="..."` to style the `<img>`.
 - Nav links with `data-nav` get `aria-current="page"` automatically on their own page.
-- `%YEAR%` becomes the current year, and `%SITE_URL%` becomes your domain (see below).
+- `%YEAR%` becomes the current year, and `%SITE_URL%` becomes your domain (see below). The footer year also updates
+  in the browser, so it stays right if the year turns before the next deploy.
+- `%EMAIL%` becomes `contactEmail` from `vite.config.ts`. `%EMAIL_TEXT%` is the same address for visible text.
+- `<!-- @draft --> … <!-- @enddraft -->` is kept until `legalApproved` is `true` in `vite.config.ts`.
 
 ## 1. Install
 Requires Node.js 20.19+ (22 LTS recommended).
@@ -77,7 +84,7 @@ are left out rather than published with a wrong domain, and the build prints a w
 npm run preview      # serves dist/ at http://localhost:4173
 ```
 Note: `vite preview` falls back to the homepage for unknown URLs and has no `/api`. Vercel serves `404.html` with
-a real 404 status. To run the site **and** the contact function locally, use the Vercel CLI:
+a real 404 status. `/digital` also only redirects on Vercel or with `vercel dev`. To run the site **and** the contact function locally, use the Vercel CLI:
 ```bash
 npx vercel link      # once, connects the folder to your Vercel project
 npx vercel env pull  # optional: copies the project's env vars into .env.local
@@ -125,6 +132,18 @@ automatically. Then set `SITE_URL` to the same address and redeploy.
 **Text** lives directly in the HTML: `index.html` for page content, and `src/partials/` for header, footer and logo.
 Phone and address appear in several pages and partials, including the JSON-LD in `src/partials/schema-business.html`. Search for
 `637-4634` or `17800` to find every instance.
+
+**Email**: change `contactEmail` at the top of `vite.config.ts`. Every page and the structured data follow. The inbox
+that receives form inquiries is separate: `CONTACT_TO_EMAIL` in Vercel (section 8).
+
+**Legal pages**: these are drafts. Until they are approved they show a "Draft for review" notice, carry `noindex` and
+stay out of `sitemap.xml`. To publish them:
+1. Have RRH and an attorney review the text.
+2. Replace every highlighted `<mark data-confirm>` marker with the confirmed detail.
+3. Set `legalApproved = true` in `vite.config.ts` and deploy. The build fails if a marker is left.
+
+Update the Privacy and Cookie Policies **before** turning on Turnstile, an analytics tool (the `@vercel/analytics`
+package is installed but not used) or any other third-party service. They currently say none is in use.
 
 **Images**
 1. Put the original in `assets-src/photos/`.

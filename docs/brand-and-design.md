@@ -28,6 +28,8 @@ permit process will not stall them. The site is calm, plain-spoken and confident
 3. Architectural Design & Construction Drawings
 4. Permit Preparation & Coordination
 
+5. Digital Solutions (added December 2026, for businesses; has its own website, reached through `/digital`)
+
 ### Strengths visible in the material
 - One firm across planning, design coordination, permits and the build (continuity is the core story)
 - A clear, homeowner-friendly four-step process
@@ -126,7 +128,7 @@ These are the things to supply or confirm before launch. Each is marked in the c
    (`src/partials/logo.html`, `public/favicon.svg`).
 2. **ZIP code.** The document gives *Gardena, CA 90348*. Gardena ZIP codes are 90247–90249, so 90348 looks like a typo
    (likely 90248). It is shown as supplied in the footer, contact section and structured data. Please confirm.
-3. **Email address.** None supplied. There's no email row on the Contact page yet (marked in `contact/index.html`).
+3. **Email address.** Supplied December 2026: info@rrhconsutructionconsulting.com. Set once in `vite.config.ts`.
 4. **Inquiry form delivery.** The form and function are built; they need a receiving inbox, a sender domain and an
    email service (README section 8: Resend on Vercel). Until then the form tells visitors their message was not sent and to call.
 5. **Project details.** Names, locations, scope and RRH's role for the photographed work. Captions currently describe
@@ -138,9 +140,8 @@ These are the things to supply or confirm before launch. Each is marked in the c
 8. **Testimonials or reviews.** None supplied. The "Start where you are" section fills that slot for now.
 9. **"Why RRH" headlines.** Drafted from the supplied text. Please review the wording.
 10. **Domain.** Needed for canonical URLs, Open Graph URLs and the sitemap (`SITE_URL`).
-11. **Social links, privacy policy, terms.** None supplied; footer slots are ready. The contact form collects personal
-    details, so a privacy policy page is advisable before launch (California CCPA/CalOPPA). The form's one-line
-    privacy note is provisional.
+11. **Legal pages.** Drafted December 2026; they need business and legal review. Open items are highlighted in the text
+    (`data-confirm`). Social links are still not supplied.
 12. **Team / leadership.** Not supplied, so the About page has no team section. A founder bio and photo would add
     a lot of trust.
 13. **Provisional copy to review:** "Why RRH" headlines (home), "How we think about your project" principles

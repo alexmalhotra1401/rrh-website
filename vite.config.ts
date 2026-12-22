@@ -5,6 +5,16 @@ import { resolve } from 'node:path';
 
 const root = import.meta.dirname;
 
+/** Public contact address. Change it here and every page, link and the structured data follow. */
+const contactEmail = 'info@rrhconsutructionconsulting.com';
+
+/**
+ * Legal pages are drafts until RRH and its attorney approve them. While this is false they show a draft notice,
+ * carry noindex and stay out of sitemap.xml. Set it to true to publish; the build then fails if any
+ * "To be confirmed" marker (data-confirm) is still in the text.
+ */
+const legalApproved = false;
+
 /**
  * Pages of the site. Each folder/index.html is served at a clean URL (/about/).
  * To add a page: create the HTML file, add it here and (if public) to sitemapPaths.
@@ -15,11 +25,16 @@ const pages: Record<string, string> = {
   services: 'services/index.html',
   projects: 'projects/index.html',
   contact: 'contact/index.html',
+  privacy: 'privacy-policy/index.html',
+  terms: 'terms-and-conditions/index.html',
+  cookies: 'cookie-policy/index.html',
+  accessibility: 'accessibility/index.html',
   notFound: '404.html',
 };
 
 /** Public URLs listed in sitemap.xml (404 excluded). */
-const sitemapPaths = ['/', '/about/', '/services/', '/projects/', '/contact/'];
+const legalPaths = ['/privacy-policy/', '/terms-and-conditions/', '/cookie-policy/', '/accessibility/'];
+const sitemapPaths = ['/', '/about/', '/services/', '/projects/', '/contact/', ...(legalApproved ? legalPaths : [])];
 
 type Photo = { widths: number[]; width: number; height: number; alt: string };
 
@@ -33,8 +48,12 @@ type Photo = { widths: number[]; width: number; height: number; alt: string };
  *     → responsive <picture> (AVIF + WebP + JPEG srcsets) from src/data/images.json.
  *       `alt="..."` overrides the default alt text; `eager` marks the LCP image.
  *
- * Also: %YEAR% → current year, %SITE_URL% → configured domain, and nav links whose href
- * matches the current page get aria-current="page".
+ *   <!-- @draft --> ... <!-- @enddraft -->
+ *     → kept while legalApproved is false, removed once it is true.
+ *
+ * Also: %YEAR% → current year, %SITE_URL% → configured domain, %EMAIL% → contactEmail (%EMAIL_TEXT% is the
+ * same address with a line-break opportunity after the @), and nav links whose href matches the current page
+ * get aria-current="page".
  * Tags marked data-needs-site-url are removed when SITE_URL is unset, so a wrong canonical URL is never published.
  */
 function htmlComponents(siteUrl: string): Plugin {
@@ -81,7 +100,14 @@ function htmlComponents(siteUrl: string): Plugin {
 
         let out = include(html)
           .replace(/<!--\s*@picture\s+([\s\S]*?)-->/g, (_, raw: string) => picture(raw, photos))
-          .replaceAll('%YEAR%', String(new Date().getFullYear()));
+          .replaceAll('%YEAR%', String(new Date().getFullYear()))
+          .replaceAll('%EMAIL%', contactEmail)
+          .replaceAll('%EMAIL_TEXT%', contactEmail.replace('@', '@<wbr />'))
+          .replace(/[ \t]*<!--\s*@draft\s*-->\n?([\s\S]*?)[ \t]*<!--\s*@enddraft\s*-->\n?/g, legalApproved ? '' : '$1');
+
+        if (legalApproved && out.includes('data-confirm')) {
+          throw new Error(`${ctx.path}: resolve every data-confirm marker before setting legalApproved to true`);
+        }
 
         // Mark the current page in navigation (links carrying data-nav).
         out = out.replace(/<a([^>]*?)href="([^"]+)"([^>]*?)data-nav([^>]*)>/g, (m, a, href: string, b, c) =>
