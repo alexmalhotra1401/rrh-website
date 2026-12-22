@@ -2,12 +2,12 @@
 <html lang="en">
   <head>
     <!-- @include head-common.html -->
-    <title>Contact | Request a Consultation | RRH Construction Consulting</title>
-    <meta name="description" content="Tell us about your home construction, addition or remodel project. Call (323) 637-4634 or send a project inquiry to RRH Construction Consulting in Gardena, CA." />
-    <link rel="canonical" href="%SITE_URL%/contact/" data-needs-site-url />
-    <meta property="og:title" content="Contact RRH Construction Consulting" />
+    <title>Contact | Request a Consultation | %BUSINESS_NAME%</title>
+    <meta name="description" content="Tell us about your home construction, addition or remodel project. Call %PHONE% or send a project inquiry to %BUSINESS_NAME% in Gardena, CA." />
+    <link rel="canonical" href="%SITE_URL%/contact/" />
+    <meta property="og:title" content="Contact %BUSINESS_NAME%" />
     <meta property="og:description" content="Share your project address, what you’d like to build, and where you are in the process." />
-    <meta property="og:url" content="%SITE_URL%/contact/" data-needs-site-url />
+    <meta property="og:url" content="%SITE_URL%/contact/" />
     <!-- @include page-head-common.html -->
     <!-- @include schema-business.html -->
   </head>
@@ -31,12 +31,12 @@
             <dl class="mt-12 divide-y divide-line border-y border-line" data-reveal style="--reveal-delay: 240">
               <div class="grid grid-cols-[7rem_1fr] gap-4 py-6">
                 <dt class="eyebrow pt-1 text-bronze">Phone</dt>
-                <dd><a href="tel:+13236374634" class="heading-serif text-[1.6rem] leading-tight transition-colors hover:text-bronze">+1 (323) 637-4634</a></dd>
+                <dd><a href="tel:%PHONE_LINK%" class="heading-serif text-[1.6rem] leading-tight transition-colors hover:text-bronze">%PHONE%</a></dd>
               </div>
               <div class="grid grid-cols-[7rem_1fr] gap-4 py-6">
                 <dt class="eyebrow pt-1 text-bronze">Office</dt>
                 <dd>
-                  <address class="not-italic leading-relaxed">17800 S. Main Street<br />Gardena, CA 90348</address>
+                  <address class="not-italic leading-relaxed"><!-- @include address.html --></address>
                   <a class="link-line mt-2 text-sm" href="https://www.google.com/maps/search/?api=1&amp;query=17800+S+Main+St+Gardena+CA" target="_blank" rel="noopener">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>
                 </dd>
               </div>
@@ -159,7 +159,7 @@
               </div>
             </form>
           </div>
-          <p class="mt-6 text-sm text-graphite">Prefer to talk it through? Call <a class="font-semibold text-ink underline decoration-bronze/50 underline-offset-4" href="tel:+13236374634">(323) 637-4634</a> or email <a class="font-semibold text-ink underline decoration-bronze/50 underline-offset-4 [overflow-wrap:anywhere]" href="mailto:%EMAIL%">%EMAIL_TEXT%</a>.</p>
+          <p class="mt-6 text-sm text-graphite">Prefer to talk it through? Call <a class="font-semibold text-ink underline decoration-bronze/50 underline-offset-4" href="tel:%PHONE_LINK%">%PHONE%</a> or email <a class="font-semibold text-ink underline decoration-bronze/50 underline-offset-4 [overflow-wrap:anywhere]" href="mailto:%EMAIL%">%EMAIL_TEXT%</a>.</p>
         </div>
       </section>
     </main>

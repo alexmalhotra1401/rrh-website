@@ -11,7 +11,7 @@ compatibility_date = "2026-12-01"
 name = "EMAIL"
 
 [vars]
-CONTACT_TO_EMAIL = "inquiries@your-domain.com"
-CONTACT_FROM_EMAIL = "website@your-domain.com"
+CONTACT_TO_EMAIL = "info@rrhconstructionconsulting.com"
+CONTACT_FROM_EMAIL = "website@rrhconstructionconsulting.com"
 # Set TURNSTILE_SECRET_KEY / RESEND_API_KEY as secrets:
 #   npx wrangler pages secret put TURNSTILE_SECRET_KEY

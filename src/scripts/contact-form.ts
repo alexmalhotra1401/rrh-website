@@ -5,8 +5,9 @@
  * If the function is missing or not yet configured, the visitor is told plainly and given the phone number.
  */
 
-const PHONE = '(323) 637-4634';
-const PHONE_LINK = '<a class="font-semibold underline underline-offset-4" href="tel:+13236374634">' + PHONE + '</a>';
+import { phone, phoneLink } from '../data/site.json';
+
+const PHONE_LINK = `<a class="font-semibold underline underline-offset-4" href="tel:${phoneLink}">${phone}</a>`;
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 
 type Rule = { test: (v: string) => boolean; message: string };

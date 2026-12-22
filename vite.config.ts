@@ -2,16 +2,14 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import site from './src/data/site.json' with { type: 'json' };
 
 const root = import.meta.dirname;
 
-/** Public contact address. Change it here and every page, link and the structured data follow. */
-const contactEmail = 'info@rrhconsutructionconsulting.com';
-
 /**
  * Legal pages are drafts until RRH and its attorney approve them. While this is false they show a draft notice,
- * carry noindex and stay out of sitemap.xml. Set it to true to publish; the build then fails if any
- * "To be confirmed" marker (data-confirm) is still in the text.
+ * carry noindex and stay out of sitemap.xml, and proposed terms are highlighted. Set it to true to publish: the
+ * notices and highlights go, and the build fails if a data-confirm marker is left outside a draft block.
  */
 const legalApproved = false;
 
@@ -51,14 +49,29 @@ type Photo = { widths: number[]; width: number; height: number; alt: string };
  *   <!-- @draft --> ... <!-- @enddraft -->
  *     → kept while legalApproved is false, removed once it is true.
  *
- * Also: %YEAR% → current year, %SITE_URL% → configured domain, %EMAIL% → contactEmail (%EMAIL_TEXT% is the
- * same address with a line-break opportunity after the @), and nav links whose href matches the current page
- * get aria-current="page".
- * Tags marked data-needs-site-url are removed when SITE_URL is unset, so a wrong canonical URL is never published.
+ * Also: %YEAR% → current year, %SITE_URL% → site address, the business details in src/data/site.json (see tokens
+ * below), and nav links whose href matches the current page get aria-current="page".
  */
 function htmlComponents(siteUrl: string): Plugin {
   const partialsDir = resolve(root, 'src/partials');
   const imagesFile = resolve(root, 'src/data/images.json');
+
+  const tokens: Record<string, string> = {
+    YEAR: String(new Date().getFullYear()),
+    SITE_URL: siteUrl,
+    SITE_HOST: new URL(siteUrl).host,
+    BUSINESS_NAME: site.name,
+    EMAIL: site.email,
+    EMAIL_TEXT: site.email.replace('@', '@<wbr />'), // visible text: may wrap after the @ on narrow screens
+    PHONE: site.phone,
+    PHONE_LINK: site.phoneLink,
+    STREET: site.street,
+    CITY: site.city,
+    REGION: site.region,
+    ZIP: site.zip,
+    COUNTRY: site.country,
+    DIGITAL_HOST: new URL(site.digitalUrl).host,
+  };
 
   const attrs = (src: string) => {
     const out: Record<string, string | true> = {};
@@ -100,9 +113,7 @@ function htmlComponents(siteUrl: string): Plugin {
 
         let out = include(html)
           .replace(/<!--\s*@picture\s+([\s\S]*?)-->/g, (_, raw: string) => picture(raw, photos))
-          .replaceAll('%YEAR%', String(new Date().getFullYear()))
-          .replaceAll('%EMAIL%', contactEmail)
-          .replaceAll('%EMAIL_TEXT%', contactEmail.replace('@', '@<wbr />'))
+          .replace(/%([A-Z_]+)%/g, (match, key: string) => tokens[key] ?? match)
           .replace(/[ \t]*<!--\s*@draft\s*-->\n?([\s\S]*?)[ \t]*<!--\s*@enddraft\s*-->\n?/g, legalApproved ? '' : '$1');
 
         if (legalApproved && out.includes('data-confirm')) {
@@ -114,11 +125,6 @@ function htmlComponents(siteUrl: string): Plugin {
           href === pagePath ? `<a${a}href="${href}"${b}data-nav aria-current="page"${c}>` : m,
         );
 
-        if (siteUrl) {
-          out = out.replaceAll('%SITE_URL%', siteUrl).replace(/\s+data-needs-site-url/g, '');
-        } else {
-          out = out.replace(/^\s*<[^>]*data-needs-site-url[^>]*>\s*$/gm, '');
-        }
         return out;
       },
     },
@@ -136,20 +142,15 @@ function seoFiles(siteUrl: string): Plugin {
     closeBundle() {
       const dist = resolve(root, 'dist');
       if (!existsSync(dist)) return;
-      const robots = ['User-agent: *', 'Allow: /'];
-      if (siteUrl) {
-        const today = new Date().toISOString().slice(0, 10);
-        const urls = sitemapPaths
-          .map((p) => `  <url><loc>${siteUrl}${p}</loc><lastmod>${today}</lastmod></url>`)
-          .join('\n');
-        writeFileSync(
-          resolve(dist, 'sitemap.xml'),
-          `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
-        );
-        robots.push('', `Sitemap: ${siteUrl}/sitemap.xml`);
-      } else {
-        console.warn('\n[rrh] SITE_URL is not set: canonical/OG URLs and sitemap.xml were skipped. See README.\n');
-      }
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = sitemapPaths
+        .map((p) => `  <url><loc>${siteUrl}${p}</loc><lastmod>${today}</lastmod></url>`)
+        .join('\n');
+      writeFileSync(
+        resolve(dist, 'sitemap.xml'),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      );
+      const robots = ['User-agent: *', 'Allow: /', '', `Sitemap: ${siteUrl}/sitemap.xml`];
       writeFileSync(resolve(dist, 'robots.txt'), robots.join('\n') + '\n');
     },
   };
@@ -157,7 +158,8 @@ function seoFiles(siteUrl: string): Plugin {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const siteUrl = (env.SITE_URL || '').replace(/\/+$/, '');
+  // SITE_URL is an optional override; normally the address comes from src/data/site.json.
+  const siteUrl = (env.SITE_URL || site.url).replace(/\/+$/, '');
   return {
     plugins: [tailwindcss(), htmlComponents(siteUrl), seoFiles(siteUrl)],
     build: {

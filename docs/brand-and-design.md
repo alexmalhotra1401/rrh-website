@@ -128,7 +128,7 @@ These are the things to supply or confirm before launch. Each is marked in the c
    (`src/partials/logo.html`, `public/favicon.svg`).
 2. **ZIP code.** The document gives *Gardena, CA 90348*. Gardena ZIP codes are 90247–90249, so 90348 looks like a typo
    (likely 90248). It is shown as supplied in the footer, contact section and structured data. Please confirm.
-3. **Email address.** Supplied December 2026: info@rrhconsutructionconsulting.com. Set once in `vite.config.ts`.
+3. **Email address.** Supplied December 2026: info@rrhconstructionconsulting.com. Set in `src/data/site.json`.
 4. **Inquiry form delivery.** The form and function are built; they need a receiving inbox, a sender domain and an
    email service (README section 8: Resend on Vercel). Until then the form tells visitors their message was not sent and to call.
 5. **Project details.** Names, locations, scope and RRH's role for the photographed work. Captions currently describe
@@ -139,8 +139,8 @@ These are the things to supply or confirm before launch. Each is marked in the c
    builder; none supplied, so none shown.
 8. **Testimonials or reviews.** None supplied. The "Start where you are" section fills that slot for now.
 9. **"Why RRH" headlines.** Drafted from the supplied text. Please review the wording.
-10. **Domain.** Needed for canonical URLs, Open Graph URLs and the sitemap (`SITE_URL`).
-11. **Legal pages.** Drafted December 2026; they need business and legal review. Open items are highlighted in the text
+10. **Domain.** https://rrhconstructionconsulting.com, set in `src/data/site.json`. See `docs/domain-migration.md`.
+11. **Legal pages.** Drafted December 2026; they need business and legal review. Proposed terms are highlighted in the text
     (`data-confirm`). Social links are still not supplied.
 12. **Team / leadership.** Not supplied, so the About page has no team section. A founder bio and photo would add
     a lot of trust.

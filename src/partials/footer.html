@@ -2,7 +2,7 @@
   <div class="site-container border-t border-night-line pb-10 pt-20 lg:pt-28">
     <div class="grid gap-14 lg:grid-cols-12 lg:gap-8">
       <div class="lg:col-span-5">
-        <a href="/" class="inline-block text-paper" aria-label="RRH Construction Consulting, home">
+        <a href="/" class="inline-block text-paper" aria-label="%BUSINESS_NAME%, home">
           <!-- @include logo.html -->
         </a>
         <p class="mt-8 max-w-sm text-[0.975rem] leading-relaxed text-stone-100/70 pretty">
@@ -26,15 +26,15 @@
       <div class="lg:col-span-3">
         <h2 class="eyebrow text-bronze-light">Office</h2>
         <address class="mt-6 not-italic text-[0.975rem] leading-relaxed text-stone-100/80">
-          17800 S. Main Street<br />Gardena, CA 90348
+          <!-- @include address.html -->
         </address>
-        <a href="tel:+13236374634" class="link-line mt-5 text-paper">+1 (323) 637-4634</a>
+        <a href="tel:%PHONE_LINK%" class="link-line mt-5 text-paper">%PHONE%</a>
         <a href="mailto:%EMAIL%" class="mt-4 block text-sm [overflow-wrap:anywhere] xl:text-[0.975rem] text-stone-100/80 transition-colors hover:text-paper">%EMAIL_TEXT%</a>
       </div>
     </div>
 
     <div class="mt-20 flex flex-col gap-4 border-t border-night-line pt-8 text-[0.8125rem] text-stone-100/55 xl:flex-row xl:items-center xl:justify-between">
-      <p>© <span data-year>%YEAR%</span> RRH Construction Consulting. All rights reserved.</p>
+      <p>© <span data-year>%YEAR%</span> %BUSINESS_NAME%. All rights reserved.</p>
       <nav aria-label="Legal">
         <ul class="flex flex-col gap-x-7 sm:flex-row sm:flex-wrap">
           <li><a class="inline-block py-1.5 transition-colors hover:text-paper" href="/privacy-policy/">Privacy Policy</a></li>

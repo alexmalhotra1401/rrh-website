@@ -1,0 +1,14 @@
+{
+  "_comment": "Single source of truth for RRH's business details. vite.config.ts fills them into every page (%BUSINESS_NAME%, %PHONE%, ...), the structured data, the sitemap and robots.txt. The /digital redirect in vercel.json repeats digitalUrl, so change both together.",
+  "name": "RRH Construction Consulting",
+  "url": "https://rrhconstructionconsulting.com",
+  "email": "info@rrhconstructionconsulting.com",
+  "phone": "+1 (323) 637-4634",
+  "phoneLink": "+13236374634",
+  "street": "17800 S. Main Street",
+  "city": "Gardena",
+  "region": "CA",
+  "zip": "90348",
+  "country": "United States",
+  "digitalUrl": "https://rrhdigitalsolutions.com/"
+}

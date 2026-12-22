@@ -29,11 +29,13 @@ rrh-construction/
 ├── privacy-policy/ terms-and-conditions/ cookie-policy/ accessibility/   Legal pages
 ├── 404.html                 Not-found page (Vercel serves it automatically with a 404 status)
 ├── api/contact.ts           Contact form handler (Vercel Function, emails via Resend)
-├── vercel.json              Build settings, caching and security headers
+├── vercel.json              Build settings, /digital redirect, caching and security headers
+├── .env.example             Environment variables the site can use
 ├── src/
 │   ├── main.ts              Entry: imports styles + initialises scripts
 │   ├── styles/main.css      Design tokens (@theme), base styles, components
 │   ├── scripts/             header, mobile-menu, reveal, project-filter, contact-form (lazy-loaded)
+│   ├── data/site.json       Business name, address, phone, email, site URL
 │   ├── data/images.json     Photo list: sizes, crops, alt text
 │   └── partials/            header, footer, logo, cta-band, approach-steps, start-where, schema-business, …
 ├── public/                  Copied to dist/ as-is
@@ -42,7 +44,7 @@ rrh-construction/
 │   ├── favicon.svg
 ├── assets-src/photos/       Original photos (source for npm run images)
 ├── scripts/optimize-images.mjs
-├── docs/brand-and-design.md
+├── docs/brand-and-design.md, docs/domain-migration.md
 ├── vite.config.ts           Pages list, partial includes, sitemap/robots generation
 └── tsconfig.json
 ```
@@ -53,9 +55,10 @@ rrh-construction/
   (AVIF, WebP and JPEG srcsets, width/height, lazy loading, alt text) from `src/data/images.json`. Add `eager` for
   the page's main image, `alt="..."` to override the alt text, and `class="..."` to style the `<img>`.
 - Nav links with `data-nav` get `aria-current="page"` automatically on their own page.
-- `%YEAR%` becomes the current year, and `%SITE_URL%` becomes your domain (see below). The footer year also updates
+- `%YEAR%` becomes the current year, and `%SITE_URL%` becomes the site address. The footer year also updates
   in the browser, so it stays right if the year turns before the next deploy.
-- `%EMAIL%` becomes `contactEmail` from `vite.config.ts`. `%EMAIL_TEXT%` is the same address for visible text.
+- `%BUSINESS_NAME%`, `%PHONE%`, `%EMAIL%`, `%STREET%`, `%ZIP%` and the other business details come from
+  `src/data/site.json`. The full list is in `vite.config.ts` (`tokens`).
 - `<!-- @draft --> … <!-- @enddraft -->` is kept until `legalApproved` is `true` in `vite.config.ts`.
 
 ## 1. Install
@@ -71,13 +74,12 @@ npm run dev          # http://localhost:5173
 
 ## 3. Build for production
 ```bash
-SITE_URL=https://www.your-domain.com npm run build
+npm run build
 ```
 Output goes to `dist/`. The build type-checks TypeScript first and fails on errors.
 
-`SITE_URL` (no trailing slash) turns on canonical tags, `og:url` / `og:image` and `sitemap.xml`. Without it, those
-are left out rather than published with a wrong domain, and the build prints a warning. You can also put it in a
-`.env` file: `SITE_URL=https://www.your-domain.com`.
+Canonical tags, `og:url` / `og:image`, `sitemap.xml` and `robots.txt` use the site address in `src/data/site.json`. The
+optional `SITE_URL` variable (no trailing slash) overrides it; leave it unset in production.
 
 ## 4. Preview the production build
 ```bash
@@ -101,8 +103,7 @@ npx vercel dev       # http://localhost:3000, with /api/contact working
    - Build command: `npm run build`
    - Output directory: `dist`
    - Install command: `npm install`
-4. Under **Environment Variables**, add `SITE_URL` = `https://www.your-domain.com`, plus the contact form variables
-   from section 8.
+4. Under **Environment Variables**, add the contact form variables from section 8.
 5. Under **Settings → Build and Deployment → Node.js Version**, pick 22.x.
 6. Deploy. Every push to the production branch redeploys; other branches and pull requests get preview URLs.
 
@@ -121,26 +122,23 @@ security headers.
 This was checked with `vercel build`, Vercel's own local build. It produced the static pages, `404.html`, the
 `api/contact` function and the header rules without errors.
 
-## 6. Connect a custom domain
-Project → **Settings → Domains** → **Add** → enter `www.your-domain.com`, and add the apex domain too. Vercel
-offers to redirect one to the other; pick the one that matches `SITE_URL`. Add the DNS records Vercel shows
-(usually an `A` record for the apex and a `CNAME` for `www`) at your DNS provider. HTTPS certificates are issued
-automatically. Then set `SITE_URL` to the same address and redeploy.
+## 6. Domain
+The site's address is https://rrhconstructionconsulting.com. `docs/domain-migration.md` has the steps for connecting it
+and redirecting the old, misspelled domain, in the order they need to happen.
 
 ## 7. Update content and images
 
 **Text** lives directly in the HTML: `index.html` for page content, and `src/partials/` for header, footer and logo.
-Phone and address appear in several pages and partials, including the JSON-LD in `src/partials/schema-business.html`. Search for
-`637-4634` or `17800` to find every instance.
 
-**Email**: change `contactEmail` at the top of `vite.config.ts`. Every page and the structured data follow. The inbox
-that receives form inquiries is separate: `CONTACT_TO_EMAIL` in Vercel (section 8).
+**Business details**: change `src/data/site.json`. Every page, the structured data and the sitemap follow. If the
+Digital Solutions address changes, update `vercel.json` too. The inbox that receives form inquiries is separate: `CONTACT_TO_EMAIL` in Vercel (section 8).
 
 **Legal pages**: these are drafts. Until they are approved they show a "Draft for review" notice, carry `noindex` and
 stay out of `sitemap.xml`. To publish them:
 1. Have RRH and an attorney review the text.
-2. Replace every highlighted `<mark data-confirm>` marker with the confirmed detail.
-3. Set `legalApproved = true` in `vite.config.ts` and deploy. The build fails if a marker is left.
+2. Correct any highlighted proposed term that changed, including the effective date.
+3. Set `legalApproved = true` in `vite.config.ts` and deploy. The notices and highlights disappear, and the pages join
+   the sitemap.
 
 Update the Privacy and Cookie Policies **before** turning on Turnstile, an analytics tool (the `@vercel/analytics`
 package is installed but not used) or any other third-party service. They currently say none is in use.
@@ -187,10 +185,10 @@ the message was *not* sent and shows the phone number.
 |---|---|---|
 | `RESEND_API_KEY` | Yes | Resend API key (required to send) |
 | `CONTACT_TO_EMAIL` | No | Inbox that receives inquiries (required) |
-| `CONTACT_FROM_EMAIL` | No | Sender address on your Resend-verified domain, e.g. `website@your-domain.com` (required) |
+| `CONTACT_FROM_EMAIL` | No | Sender address on your Resend-verified domain, e.g. `website@rrhconstructionconsulting.com` (required) |
 | `TURNSTILE_SECRET_KEY` | Yes | Turnstile server-side verification (optional) |
 | `VITE_TURNSTILE_SITE_KEY` | No (public) | Turnstile widget on the page; read at build time (optional) |
-| `SITE_URL` | No | Canonical/OG URLs and sitemap; read at build time |
+| `SITE_URL` | No | Optional override of the site address in `src/data/site.json`; read at build time |
 
 Only variables starting with `VITE_` reach the browser, and the site key is meant to be public. The API key and
 the Turnstile secret are only read inside the function.
